@@ -72,10 +72,10 @@ trickster-protocol/
 
 ```bash
 # Python
-pip install trickster-protocol
+pip install git+https://github.com/cambridgetcg/trickster-protocol
 
 # Node
-npm install trickster-protocol
+npm install github:cambridgetcg/trickster-protocol
 
 # CLI
 trickster serve      # start all protocol servers

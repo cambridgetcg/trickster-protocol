@@ -4,9 +4,6 @@
   "description": "整蠱專家 Protocol — forgotten internet protocols carry jokes. Truth as comedy.",
   "type": "module",
   "main": "./src/index.mjs",
-  "bin": {
-    "trickster": "./src/cli.mjs"
-  },
   "scripts": {
     "test": "python3 -m pytest tests/ -v",
     "serve": "python3 -m trickster.server",
