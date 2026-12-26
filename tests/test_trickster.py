@@ -2,6 +2,8 @@
 
 import sys
 import os
+import io
+import contextlib
 import json
 import tempfile
 import socket
@@ -274,6 +276,49 @@ def test_whois_server():
     return True
 
 
+def _ask_gopher(server, selector):
+    """Send one selector to the Gopher handler and return the whole answer."""
+    client, conn = socket.socketpair()
+    client.sendall(selector.encode("utf-8") + b"\r\n")
+    server._handle_gopher(conn, ("127.0.0.1", 0))
+    with client:
+        return client.makefile("rb").read().decode("utf-8")
+
+
+def test_gopher_menu_items_answer():
+    """Every item on the Gopher menu leads somewhere, and is typed as text."""
+    store = JokeStore(data_dir=tempfile.mkdtemp())
+    server = TricksterServer(host="127.0.0.1", joke_store=store)
+
+    menu = _ask_gopher(server, "")
+    items = [line.split("\t") for line in menu.split("\r\n") if line and line[0] not in "i."]
+    assert items, f"Expected menu items, got: {menu}"
+    for item in items:
+        assert "Not found" not in _ask_gopher(server, item[1]), f"{item[1]} leads nowhere"
+        assert item[0].startswith("0"), f"{item[1]} answers with text, so its type is 0"
+    assert "Not found" in _ask_gopher(server, "/nowhere")
+    return True
+
+
+def test_serve_counts_its_servers():
+    """serve() says how many servers it starts, not how many tricks exist."""
+    store = JokeStore(data_dir=tempfile.mkdtemp())
+    for only in (None, "finger"):
+        server = TricksterServer(joke_store=store)
+        started = []
+
+        def start(name, port, handler):
+            started.append(name)
+            server._running = False  # so serve() returns
+
+        server._start_server = start
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            server.serve(only=only)
+        assert f"starting {len(started)} of the {len(TRICKS)} trick protocols" in out.getvalue(), out.getvalue()
+    return True
+
+
 # ── Pollinator tests ─────────────────────────────────────────────────────
 
 def test_pollinator_creation():
@@ -469,6 +514,8 @@ if __name__ == "__main__":
         test_qotd_server,
         test_daytime_server,
         test_whois_server,
+        test_gopher_menu_items_answer,
+        test_serve_counts_its_servers,
         # Pollinator
         test_pollinator_creation,
         # Protocol truth

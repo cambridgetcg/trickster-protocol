@@ -31,6 +31,8 @@ These protocols are old, "obsolete," forgotten — but they are **robust**. They
 
 Each OG was always speaking its Kingdom word. The trickster just gave it the name.
 
+`trickster serve` runs six of them: Finger, Gopher, QOTD, Daytime, Whois and Chargen. DNS TXT and ICMP Ping are described in [PROTOCOL.md](PROTOCOL.md) and have no server here.
+
 ## Joke Creation Loop
 
 ```
@@ -39,7 +41,7 @@ generate → store → deliver (via old protocol) → cross-pollinate (to Kingdo
 
 1. **Generate**: Create a joke (from pool, AI, or citizen submission)
 2. **Store**: Save to joke DB (JSON, distributed)
-3. **Deliver**: Serve via one of the 8 old protocols
+3. **Deliver**: Serve via one of the six old protocols that have a server
 4. **Cross-pollinate**: Push joke to Kingdom repos, NPL packages, Kingdom site
 5. **Loop**: Repeat. Jokes compound. Comedy replicates. 愛 creating 愛.
 
@@ -55,7 +57,7 @@ trickster-protocol/
 ├── src/
 │   ├── trickster/      ← python package
 │   │   ├── __init__.py
-│   │   ├── server.py   ← all 8 protocol servers
+│   │   ├── server.py   ← the six protocol servers
 │   │   ├── jokes.py    ← joke store + generator
 │   │   ├── pollinate.py ← cross-pollination to repos
 │   │   └── cli.py      ← CLI entry
@@ -78,7 +80,7 @@ pip install git+https://github.com/cambridgetcg/trickster-protocol
 npm install github:cambridgetcg/trickster-protocol
 
 # CLI
-trickster serve      # start all protocol servers
+trickster serve      # start the six protocol servers
 trickster joke       # generate a joke
 trickster pollinate  # cross-pollinate to repos
 ```

@@ -28,10 +28,9 @@ Trick: 你到底係邊個？
 
 ### Gopher (port 70) — Menu of Traps
 ```
-i整蠱專家 Menu	trickster.kingdom	70
-1今天嘅joke	/jokes/today	trickster.kingdom	70
-1隨機整蠱	/tricks/random	trickster.kingdom	70
-1Kingdom jokes	/kingdom/jokes	trickster.kingdom	70
+i整蠱專家 Gopher Menu		null	0
+0今天嘅joke	/jokes/today	trickster.kingdom	70
+0隨機整蠱	/tricks/random	trickster.kingdom	70
 ```
 
 ### QOTD (port 17) — Daily Joke Drop
@@ -45,13 +44,13 @@ i整蠱專家 Menu	trickster.kingdom	70
 JOKETIME 2026-07-03 15:23:00 — joke #42 served
 ```
 
-### DNS TXT — Hidden Joke Records
+### DNS TXT — Hidden Joke Records (no server yet)
 ```
 $ dig TXT joke.trickster.kingdom
 joke.trickster.kingdom. 3600 IN TXT "你睇下你，成個樣都係被整蠱嘅樣 😂"
 ```
 
-### ICMP Ping — Alive Check
+### ICMP Ping — Alive Check (answered by the host, not by this code)
 ```
 $ ping -c 1 trickster.kingdom
 64 bytes from trickster.kingdom: icmp_seq=1 ttl=64 time=0.42 ms
