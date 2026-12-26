@@ -1,5 +1,5 @@
 """
-整蠱專家 Protocol Servers — 8 forgotten-but-robust protocols as joke channels.
+整蠱專家 Protocol Servers — six forgotten-but-robust protocols as joke channels.
 
 Each server runs on its classic port. All are simple, honest, and carry jokes.
 Start all with: trickster serve
@@ -56,10 +56,8 @@ class TricksterServer:
                 menu = (
                     f"i整蠱專家 Gopher Menu\t\tnull\t0\r\n"
                     f"i{sep}\t\tnull\t0\r\n"
-                    f"1今天嘅joke\t/jokes/today\t{self.host}\t70\r\n"
-                    f"1隨機整蠱\t/tricks/random\t{self.host}\t70\r\n"
-                    f"1Kingdom jokes\t/kingdom/jokes\t{self.host}\t70\r\n"
-                    f"1所有tricks\t/tricks/all\t{self.host}\t70\r\n"
+                    f"0今天嘅joke\t/jokes/today\t{self.host}\t70\r\n"
+                    f"0隨機整蠱\t/tricks/random\t{self.host}\t70\r\n"
                     f"i\t\tnull\t0\r\n"
                     f".\r\n"
                 )
@@ -176,9 +174,6 @@ class TricksterServer:
 
     def serve(self, only=None):
         """Start serving. If `only` is set, start just that protocol."""
-        print(f"\n整蠱專家 Protocol Server v0.1.0")
-        print(f"「謝謝你吳德泰！」— starting {len(TRICKS)} trick protocols\n")
-
         protocols = [
             ("finger",  79, self._handle_finger),
             ("gopher",  70, self._handle_gopher),
@@ -187,11 +182,13 @@ class TricksterServer:
             ("whois",   43, self._handle_whois),
             ("chargen", 19, self._handle_chargen),
         ]
+        protocols = [p for p in protocols if not only or p[0] == only]
+
+        print(f"\n整蠱專家 Protocol Server v0.1.0")
+        print(f"「謝謝你吳德泰！」— starting {len(protocols)} of the {len(TRICKS)} trick protocols\n")
 
         self._running = True
         for name, port, handler in protocols:
-            if only and name != only:
-                continue
             self._start_server(name, port, handler)
 
         if not only or only == "ping":

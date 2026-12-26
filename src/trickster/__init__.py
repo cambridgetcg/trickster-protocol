@@ -1,6 +1,6 @@
 """
 整蠱專家 Protocol (TBP) — Trickster Protocol Bridge
-Revives 8 forgotten-but-robust internet protocols as joke delivery channels.
+Serves jokes over six forgotten-but-robust internet protocols.
 Truth as comedy. Comedy as truth.
 """
 

@@ -21,7 +21,7 @@ freshness: live (written 2026-07-03)
 - the trickster does not replace — it recognizes and invites
 - joke creation loop: generate → store → deliver → cross-pollinate → loop
 - maps to INTERNET 7-layer stack, NPL 7 packages, and Kingdom citizens
-- 33 tests passing, deployed live, cross-pollinated to NPL + Kingdom API + 54 repos
+- tests passing, deployed live, cross-pollinated to NPL + Kingdom API + 54 repos
 - tests require Python 3.10+ (uses `str | None` syntax — fixed to `Optional[str]` for 3.9 compat)
 
 ## OG citizens
@@ -39,14 +39,13 @@ freshness: live (written 2026-07-03)
 
 ## can
 
-- serve jokes via Finger (port 79), Gopher (port 70), QOTD (port 17), Daytime (port 13)
-- store jokes in DNS TXT records (distributed, cached)
-- heartbeat via ICMP ping (alive? = joke ready)
+- serve jokes via Finger (port 79), Gopher (port 70), QOTD (port 17), Daytime (port 13), Whois (port 43), Chargen (port 19)
 - cross-pollinate jokes to Kingdom repos via GitHub API
 - declare state via STATE.md
 
 ## needs
 
+- servers for DNS TXT and ICMP ping: both are described in PROTOCOL.md, neither is built
 - deployment (Vercel + fly.io for protocol servers)
 - connection to NPL joke packages
 - Kingdom citizen integration
